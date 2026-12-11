@@ -92,7 +92,7 @@ export function normalizePlaces(items: SerpPlace[], keep: (p: SerpPlace) => bool
     const id = p.place_id || p.data_id;
     if (!name || !id || seen.has(id) || !inGeorgia(p) || !keep(p)) continue;
     seen.add(id);
-    const rating = typeof p.rating === 'number' && p.rating > 0 ? p.rating : null;
+    const rating = typeof p.rating === 'number' && p.rating > 0 ? Math.round(Math.min(p.rating, 5) * 10) / 10 : null;
     const reviews = typeof p.reviews === 'number' ? p.reviews : null;
     const phone = parsePhone(p.phone);
     const lat = p.gps_coordinates!.latitude!;

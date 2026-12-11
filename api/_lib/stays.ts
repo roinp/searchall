@@ -54,7 +54,7 @@ function normalize(props: SerpStay[], maxPrice: number | null): StayResult[] {
     if (seen.has(id)) continue;
     seen.add(id);
 
-    const rating = typeof p.overall_rating === 'number' && p.overall_rating > 0 ? Math.min(p.overall_rating, 5) : null;
+    const rating = typeof p.overall_rating === 'number' && p.overall_rating > 0 ? Math.round(Math.min(p.overall_rating, 5) * 10) / 10 : null;
     const reviews = typeof p.reviews === 'number' ? p.reviews : null;
     const stars = typeof p.extracted_hotel_class === 'number' ? p.extracted_hotel_class : null;
     const lat = p.gps_coordinates?.latitude;
